@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Kas — Catatan Keuangan Pribadi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">BK</span>
+      <div class="brand-text">
+        <h1>Buku Kas</h1>
+        <p>Catatan keuangan harianmu, rapi dari awal.</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="todayDate" class="today-date"></span>
+      <button id="btnTambah" class="btn btn-primary">+ Tambah Transaksi</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="summary">
+      <div class="stamp-card">
+        <div class="stamp" id="stampSaldo">
+          <span class="stamp-label">SALDO</span>
+          <span class="stamp-value" id="saldoValue">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="stub-card income">
+        <span class="stub-eyebrow">Total Masuk</span>
+        <span class="stub-value" id="totalMasuk">Rp 0</span>
+      </div>
+
+      <div class="stub-card expense">
+        <span class="stub-eyebrow">Total Keluar</span>
+        <span class="stub-value" id="totalKeluar">Rp 0</span>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="filter-group" id="filterJenis">
+        <button class="chip active" data-filter="semua">Semua</button>
+        <button class="chip" data-filter="pemasukan">Pemasukan</button>
+        <button class="chip" data-filter="pengeluaran">Pengeluaran</button>
+      </div>
+      <select id="filterKategori" class="select-kategori">
+        <option value="semua">Semua kategori</option>
+      </select>
+    </section>
+
+    <section class="ledger-wrap">
+      <div class="ledger-head">
+        <span>Tanggal</span>
+        <span>Kategori &amp; Keterangan</span>
+        <span class="align-right">Jumlah</span>
+        <span class="align-right">Aksi</span>
+      </div>
+
+      <div id="ledgerBody" class="ledger-body"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p>Buku kas masih kosong.</p>
+        <p class="empty-sub">Catat transaksi pertamamu lewat tombol “+ Tambah Transaksi”.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Buku Kas — Tugas Akhir Pemrograman Web · Data disimpan di browser (localStorage)</p>
+  </footer>
+
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Tambah Transaksi</h2>
+        <button id="btnCloseModal" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="formTransaksi" class="modal-form">
+        <input type="hidden" id="transaksiId">
+
+        <div class="field-row">
+          <label class="radio-field">
+            <input type="radio" name="jenis" value="pemasukan" checked>
+            <span class="radio-pill income">Pemasukan</span>
+          </label>
+          <label class="radio-field">
+            <input type="radio" name="jenis" value="pengeluaran">
+            <span class="radio-pill expense">Pengeluaran</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Kategori</span>
+          <input type="text" id="kategori" placeholder="mis. Uang Saku, Makan, Transport" required list="kategoriList">
+          <datalist id="kategoriList"></datalist>
+        </label>
+
+        <label class="field">
+          <span>Jumlah (Rp)</span>
+          <input type="number" id="jumlah" min="1" step="1" placeholder="0" required>
+        </label>
+
+        <label class="field">
+          <span>Keterangan</span>
+          <input type="text" id="keterangan" placeholder="mis. Jajan bakso di kantin" required>
+        </label>
+
+        <label class="field">
+          <span>Tanggal</span>
+          <input type="date" id="tanggal" required>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="btnBatal" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSimpan">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmOverlay" class="modal-overlay" hidden>
+    <div class="modal modal-sm">
+      <h2>Hapus transaksi ini?</h2>
+      <p class="confirm-text">Data yang sudah dihapus tidak bisa dikembalikan.</p>
+      <div class="modal-actions">
+        <button id="btnBatalHapus" class="btn btn-ghost">Batal</button>
+        <button id="btnKonfirmHapus" class="btn btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
